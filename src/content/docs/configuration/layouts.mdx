@@ -61,6 +61,12 @@ When a landscape image is fetched, Kiosk automatically retrieves a second landsc
 ## Collage
 Shows 2–4 images together in a grid.
 
+<Aside type="tip">
+Collage works best on large screens such as TVs and monitors. On smaller screens like tablets and photo frames, each tile can end up quite small.
+</Aside>
+
+![Kiosk layout collage](../../../assets/layout-collage.jpg)
+
 - Video slides are shown on their own.
 - Every tile is a different image. The same file uploaded twice counts as the same image.
 - If Kiosk can't find enough suitable images, the slide falls back to a smaller allowed arrangement, then to a single image.
@@ -112,3 +118,31 @@ If every allowed arrangement starts with the same orientation (for example only 
 />
 
 In the URL, repeat `collage_layout` (singular) once per arrangement. This replaces the list from your config.
+
+### Collage layout examples
+
+All examples use `image_fit=cover`.
+
+#### `2-side-by-side`
+
+![Kiosk collage 2-side-by-side layout](../../../assets/collage-2-side-by-side.jpg)
+
+#### `3-wide-top`
+
+![Kiosk collage 3-wide-top layout](../../../assets/layout-collage.jpg)
+
+#### `3-tall-left`
+
+![Kiosk collage 3-tall-left layout](../../../assets/collage-3-tall-left.jpg)
+
+#### `3-tall-right`
+
+![Kiosk collage 3-tall-right layout](../../../assets/collage-3-tall-right.jpg)
+
+#### `3-columns`
+
+![Kiosk collage 3-columns layout](../../../assets/collage-3-columns.jpg)
+
+#### `4-brick`
+
+![Kiosk collage 4-brick layout](../../../assets/collage-4-brick.jpg)

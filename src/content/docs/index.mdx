@@ -62,13 +62,59 @@ Want to explore the features? You can:
 ![Kiosk splitview layout](../../assets/layout-splitview.jpg)
 **Images shot by [Toa Heftiba](https://unsplash.com/@heftiba) (left) and [Kerstin Wrba](https://unsplash.com/@kerstinwrba) (right)** using `layout=splitview`
 
-## Use Case Example 1
-You have two Raspberry Pis. One hooked up to an LCD screen and the other you connect to your TV. You install a fullscreen browser OS or service on them (I use [DietPi](dietpi-url)).
+![Kiosk collage layout](../../assets/layout-collage.jpg)
+Using `layout=collage`
 
-You want the pi connected to the LCD screen to only show images from your recent holiday, which are stored in an album on Immich. It's an older pi so you want to disable CSS transitions, also we don't want to display the time of the image.
+## Example setups
 
-Using this URL `http://{URL}?album={ALBUM_ID}&transition=none&show_time=false` would achieve what we want.
+### Living room TV
 
-On the pi connected to the TV you want to display a random image from your library but only images of two specific people. We want the image to cover the whole screen (knowing some cropping will happen) and we want to use the fade transition.
+A collage of family photos with a clock and the local weather, which goes dark overnight.
 
-Using this URL `http://{URL}?image_fit=cover&transition=fade&person=PERSON_1_ID&person=PERSON_2_ID` would achieve what we want.
+```http
+http://{URL}?layout=collage&person=PERSON_1_ID&person=PERSON_2_ID&memories=true&show_time=true&show_date=true&weather=london&sleep_start=23&sleep_end=7
+```
+
+- [`layout=collage`](/configuration/layouts/#collage) shows 2–4 photos at once.
+- [`memories=true`](/configuration/memories/) mixes in "on this day" photos.
+- [`weather=london`](/configuration/weather/) needs a location called `london` in your `config.yaml`.
+- [`sleep_start` and `sleep_end`](/configuration/sleep-mode/) blank the screen from 23:00 to 07:00.
+
+### Bedside photo frame
+
+A [Frameo frame](/misc/frameo/) or old tablet showing one album with no clutter.
+
+```http
+http://{URL}?album=ALBUM_ID&duration=300&disable_ui=true&sleep_start=22&sleep_end=7&sleep_dim_screen=true
+```
+
+- [`disable_ui=true`](/configuration/ui/#disable-ui) hides the clock and image details.
+- [`sleep_dim_screen=true`](/configuration/sleep-mode/#sleep-dim-screen) dims the screen at night in Fully Kiosk Browser or ImmichFrame.
+
+### Office or hallway screen
+
+Recent photos and short videos on a low-powered Raspberry Pi.
+
+```http
+http://{URL}?filter_date=last-30-days&show_videos=true&transition=none&optimize_images=true
+```
+
+- [`filter_date=last-30-days`](/configuration/filters/#date-filter) only shows photos from the last month.
+- [`show_videos=true`](/configuration/videos/) plays videos as well as photos.
+- [`transition=none`](/configuration/transitions/) and [`optimize_images=true`](/configuration/behavior/#optimize-images) keep things smooth on slower hardware.
+
+### Screen next to a NAS that sleeps
+
+If your Immich storage is on disks that spin down, [Offline Mode](/configuration/offline-mode/) lets Kiosk show photos it has already downloaded instead of waking Immich all the time.
+
+```http
+http://{URL}?use_offline_mode=true&duration=120
+```
+
+### Home Assistant dashboard
+
+Use the [`/image` endpoint](/misc/image/) as a dashboard background, or embed Kiosk in a webpage card. See the [Home Assistant guide](/misc/home-assistant/) for details.
+
+<Aside type="tip">
+    Long URLs are hard to type on a TV. Use [redirects](/configuration/redirects/) to turn them into short paths like `http://{URL}/living-room`.
+</Aside>

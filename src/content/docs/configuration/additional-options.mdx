@@ -251,6 +251,21 @@ Pre-fetch assets in the background, so images load much quicker when duration ti
     defaultValue="true"
 />
 
+## Video cache duration
+
+How long (in minutes) a downloaded video is kept after it was last used. Values below 1 use the default. See [Videos](/configuration/videos/) for more on how videos are cached.
+
+<Settings
+    config="video_cache_duration"
+    configOver={`kiosk:
+    video_cache_duration: 10
+    `}
+    env="KIOSK_VIDEO_CACHE_DURATION"
+    url="N/A"
+    value="int"
+    defaultValue="10"
+/>
+
 
 ## Asset Weighting
 

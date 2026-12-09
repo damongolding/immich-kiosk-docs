@@ -48,3 +48,19 @@ import FAQ from "../../components/faq.astro";
 
   Nope. Just change the host port in your docker compose file i.e. `- 3000:3000` to `- PORT_YOU_WANT:3000`
 </FAQ>
+
+<FAQ>
+  ## Why am I seeing "No assets found in the configured sources"?
+
+  None of your configured sources (albums, people, dates, tags, timelines, rating or raw filters) returned any assets. Check that the IDs are correct and that the API key's user can see them.
+
+  Kiosk no longer falls back to random assets from your whole library in this case. Memories are still shown if available. If no sources are configured at all, the whole library is used.
+</FAQ>
+
+<FAQ>
+  ## Why are some photos in a stack never shown?
+
+  Kiosk only shows the primary (cover) asset of an Immich stack. The other assets in the stack are skipped.
+
+  If a source such as an album contains a stacked asset but not that stack's cover, that asset won't be shown from that source.
+</FAQ>

@@ -77,6 +77,26 @@ Whether Kiosk should resize images to match your browser screen dimensions for b
 />
 
 
+## Image delivery
+
+How images are sent to the browser.
+
+- `url`: images are served from separate short-lived URLs, and Kiosk waits for them to load before changing slide.
+- `inline`: images are embedded directly in the page as data URIs.
+
+<Aside type="tip">
+    If you see broken images with `url`, try `inline`.
+</Aside>
+
+<Settings
+  config="image_delivery"
+  env="KIOSK_IMAGE_DELIVERY"
+  url="image_delivery"
+  value="url | inline"
+  defaultValue="url"
+/>
+
+
 ## Use GPU
 
 Enable GPU acceleration for improved performance (e.g., CSS transforms)

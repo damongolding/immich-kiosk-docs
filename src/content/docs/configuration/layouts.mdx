@@ -14,7 +14,7 @@ Throughout all layouts: Kiosk attempts to determine the orientation of each imag
     config="layout"
     env="KIOSK_LAYOUT"
     url="layout"
-    value="single | portrait | landscape | splitview | splitview-landscape"
+    value="single | portrait | landscape | splitview | splitview-landscape | collage"
     defaultValue="single"
 />
 
@@ -56,3 +56,59 @@ Change the default behaviour of the splitview layout. The default is `same` whic
 When a landscape image is fetched, Kiosk automatically retrieves a second landscape image\* and displays them stacked horizontally. portrait and square images are displayed individually.
 
 \* If Kiosk is unable to retrieve a second unique image, the first image will be displayed individually.
+
+
+## Collage
+Shows 2–4 images together in a grid.
+
+- Video slides are shown on their own.
+- Every tile is a different image. The same file uploaded twice counts as the same image.
+- If Kiosk can't find enough suitable images, the slide falls back to a smaller allowed arrangement, then to a single image.
+
+### Collage source
+
+Where the extra tiles come from. The default is `same`.
+
+- `same`: every tile comes from the first tile's source (the same album, person, date range, tag, etc.) and the same user.
+- `random`: each tile is picked independently.
+
+<Settings
+    config="collage_source"
+    env="KIOSK_COLLAGE_SOURCE"
+    url="collage_source"
+    value="same | random"
+    defaultValue="same"
+/>
+
+### Collage layouts
+
+Limit which arrangements a collage can use. Leave empty to allow all of them.
+
+| Value            | Arrangement                                                                                       |
+| ---------------- | ------------------------------------------------------------------------------------------------- |
+| `2-side-by-side` | Two portraits side by side                                                                        |
+| `3-wide-top`     | One wide landscape above two landscapes                                                           |
+| `3-tall-left`    | A tall portrait on the left beside two stacked landscapes                                         |
+| `3-tall-right`   | A tall portrait on the right beside two stacked landscapes                                        |
+| `3-columns`      | Three portraits side by side. On portrait screens, two portraits above one wide tile              |
+| `4-brick`        | Four landscapes in two offset rows                                                                |
+
+Unknown or repeated values are ignored with a warning. If none of the values are valid, all arrangements are used.
+
+If every allowed arrangement starts with the same orientation (for example only `4-brick`), Kiosk asks for the first image in that orientation. If the source has none in that orientation, the slide shows a single image.
+
+<Settings
+    config="collage_layouts"
+    env="KIOSK_COLLAGE_LAYOUTS"
+    url="collage_layout"
+    value="[]string"
+    defaultValue="[]"
+    configOver={`collage_layouts:
+  - 3-wide-top
+  - 4-brick`}
+    envOver={`environment:
+  KIOSK_COLLAGE_LAYOUTS: "3-wide-top, 4-brick"`}
+    urlOver={`http://{URL}?layout=collage&collage_layout=3-wide-top&collage_layout=4-brick`}
+/>
+
+In the URL, repeat `collage_layout` (singular) once per arrangement. This replaces the list from your config.

@@ -99,7 +99,7 @@ Disable the config endpoint which outputs a redacted version of the config.yaml 
 ## URL Builder
 
 <Aside type="note">
-    You can find a guide in the URL builder [here](/guides/url-builder)
+    You can find a guide on the URL builder [here](/guides/url-builder)
 </Aside>
 
 Enable the URL builder endpoint at `/url-builder`.
@@ -117,7 +117,7 @@ Enable the URL builder endpoint at `/url-builder`.
 ## Watch Config
 
 <Aside type="caution">
-  Changes to the weather configuration require a container restart. `watch_config` will detect the changes but they will not be implimented in Kiosk untill a restart.
+  Changes to the weather configuration require a container restart. `watch_config` will detect the changes but they will not be implemented in Kiosk until a restart.
 </Aside>
 
 Should Kiosk watch config.yaml file for changes. Reloads all connected clients if a change is detected.
@@ -166,7 +166,7 @@ The number of seconds before an http request will time out.
 ## Password
 
 <Aside type="caution">
- This feature is meant for edgecase scenarios and offers very little in terms of protection.
+ This feature is meant for edge-case scenarios and offers very little in terms of protection.
  If you are aiming to expose Kiosk beyond your local network, please investigate more secure alternatives.
 </Aside>
 
@@ -307,14 +307,14 @@ Allow specified domains to access Kiosk's API endpoints.
     `}
     env="N/A"
     url="N/A"
-    value="bool"
-    defaultValue="true"
+    value="[]string"
+    defaultValue="[]"
 />
 
 
 ## Maintenance message
 
-Add a message to the auto reconnect screen. Vist [/guides/maintenance-message](/guides/maintenance-message) for a guide on how to set this up.
+Add a message to the auto reconnect screen. Visit [/guides/maintenance-message](/guides/maintenance-message) for a guide on how to set this up.
 
 <Settings
     config="maintenance_file"

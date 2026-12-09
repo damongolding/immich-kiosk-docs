@@ -1,6 +1,6 @@
 ---
 title: Raw filters
-description: "A guide to using raw JSON Immich Kiosk"
+description: "A guide to using raw JSON filters with Immich Kiosk"
 sidebar:
   order: 3
 ---
@@ -12,10 +12,10 @@ import { Code, Aside } from '@astrojs/starlight/components';
     This feature is quite advanced and requires the user to understand advanced JSON structures and how JSON http payloads work.
 </Aside>
 
-Raw Filters allow you to manualy supply the JSON payload given to the Immich `/api/search/random` endpoint.
+Raw Filters allow you to manually supply the JSON payload given to the Immich `/api/search/random` endpoint.
 This is useful if you want to use the powerful AND OR feature in the new Immich (Immich 3.2+) API filter feature.
 
-You can find the offical Immich api documentation for the search filter [here](https://api.immich.app/models/SearchFilter)
+You can find the official Immich api documentation for the search filter [here](https://api.immich.app/models/SearchFilter)
 
 ## Raw Filter Configuration Options
 
@@ -23,7 +23,7 @@ You can find the offical Immich api documentation for the search filter [here](h
 | **Value**              | **Description**                                                                                      |
 | ---------------------- | -----------------------------------------------------------------------------------------------------|
 | name                   | Optional: Friendly name that can be used in a URL query.                                             |
-| user                   | Optional: Use a different users API key.                                                             |
+| user                   | Optional: Use a different user's API key.                                                            |
 | query_only             | Optional: When set to true this filter will be off by default and has to be enabled via URL queries. |
 | filter                 | The raw filter that will be used in the Immich API call.                                             |
 
@@ -44,9 +44,9 @@ raw_filters:
          }
        }
 
-   # filter for multiple people using damons API key
+   # filter for multiple people using damon's API key
    - name: friends
-     user: damon # tell Kiosk to use damons API key
+     user: damon # tell Kiosk to use damon's API key
      filter: |
        {
          "personIds": {
@@ -60,7 +60,7 @@ raw_filters:
 
    # filter for album OR person in cities
    - name: album-or-person
-     user: laura # tell Kiosk to use lauras API key
+     user: laura # tell Kiosk to use laura's API key
      filter: |
        {
          "or": [
@@ -97,7 +97,7 @@ raw_filters:
 
 ## URL Query Example
 
-This will remove all other sources (albums, perople etc) and only show the selected raw filter assets 
+This will remove all other sources (albums, people etc) and only show the selected raw filter assets 
 
 ```http
 https://{KIOSK_URL}?raw_filter=friends

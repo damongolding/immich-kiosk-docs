@@ -31,7 +31,7 @@ This allows you to verify that webhook request came from your Kiosk instance, fo
 To validate webhooks on your server, you should:
 
 1. Get the signature from the `X-Kiosk-Signature-256` header
-2. Generate a HMAC hex digest using your secret and the raw request body
+2. Generate an HMAC hex digest using your secret and the raw request body
 3. Compare the signatures using a constant-time comparison function
 
 ## Available Events
@@ -39,7 +39,7 @@ To validate webhooks on your server, you should:
 | Event                               | Description                                                                               |
 | ----------------------------------- | ----------------------------------------------------------------------------------------- |
 | `asset.new`                         | Triggered when a new asset is requested from Kiosk                                        |
-| `asset.prefetch`                    | Triggered when Kiosk prefetches an asset data from Immich                                 |
+| `asset.prefetch`                    | Triggered when Kiosk prefetches asset data from Immich                                 |
 | `asset.history.next`                | Triggered when a history asset (next) is requested from Kiosk                             |
 | `asset.history.previous`            | Triggered when a history asset (previous) is requested from Kiosk                         |
 | `cache.flushed`                     | Triggered when the cache is manually cleared                                              |

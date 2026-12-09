@@ -4,7 +4,7 @@ title: Image Endpoint
 
 ## `/image`
 
-Kiosk exposes a `/image` endpoint that serves up a raw image rather then HTML.
+Kiosk exposes a `/image` endpoint that serves up a raw image rather than HTML.
 
 ### Accepted configuration
 The endpoint accepts:
@@ -23,7 +23,7 @@ Examples:
 
 ### Use Cases
 - As a background URL for your Home Assistant dashboards.
-- As a REST endpoint to leveage the power of Kiosk's randomisation engine in your project.
+- As a REST endpoint to leverage the power of Kiosk's randomisation engine in your project.
 
 
 ## `/image/reload`
@@ -44,4 +44,4 @@ Examples:
 
 
 ### Use Cases
-- To create a simple slideshow on a old or low power devices e.g. a Kindle
+- To create a simple slideshow on old or low power devices e.g. a Kindle

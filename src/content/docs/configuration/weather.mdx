@@ -87,7 +87,7 @@ Use `rotation_interval` to control how often locations rotate.
 ### Example Configuration
 
 Here’s an example of how to add London, London using OpenWeatherMap's name and New York to the config.yaml file. These locations would be selectable via the URL, like this:
-`http://{URL}?weather=london or http://{URL}?weather=new-york.`
+`http://{URL}?weather=london` or `http://{URL}?weather=new-york`.
 
 ```yaml
 weather:
@@ -176,8 +176,8 @@ Fetched into the `Weather` struct. This is what's used for the current-condition
 | ------------ | ------- | -------------------------------------------------------- |
 | `temp`       | number  | **Required** — the headline temperature                  |
 | `feels_like` | number  | Not currently rendered                                   |
-| `temp_min`   | number  | Used with if `weather_show_temperature_range` is enabled |
-| `temp_max`   | number  | Used with if `weather_show_temperature_range` is enabled |
+| `temp_min`   | number  | Used if `weather_show_temperature_range` is enabled      |
+| `temp_max`   | number  | Used if `weather_show_temperature_range` is enabled      |
 | `pressure`   | integer | Not currently rendered                                   |
 | `humidity`   | integer | Shown if `weather_show_humidity` is enabled              |
 | `sea_level`  | integer | Not currently used                                       |

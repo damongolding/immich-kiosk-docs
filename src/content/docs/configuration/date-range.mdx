@@ -14,7 +14,7 @@ Date ranges are used to define distinct collections/pools of assets based on the
 
 ## Date Range
 
-A date range or ranges. See Date range for more information.
+A date range or ranges. See [allowed formats](#allowed-formats) for more information.
 
 <Aside type="tip">
     You can use `today` as an alias for the current date.
@@ -34,7 +34,7 @@ A date range or ranges. See Date range for more information.
     defaultValue="[]"
     configOver={`dates:
     - 2023-01-01_to_2023-02-01
-    - 2024-11-12_to_2023-11-18
+    - 2024-11-12_to_2024-11-18
     - last-30-days
     - today
     `}
@@ -51,5 +51,5 @@ When you specify multiple date ranges, Kiosk maintains separate buckets for each
 one bucket during image refresh to fetch an asset from.
 
 ### Allowed formats
-- `YYYY-MM-DD_to_YYYY-MM-DD` e.g.2023-01-01_to_2023-02-01
+- `YYYY-MM-DD_to_YYYY-MM-DD` e.g. 2023-01-01_to_2023-02-01
 - `last-XX-days` e.g. last-30-days

@@ -10,7 +10,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
     Anthias does not support user interaction. This means that you will not be able to interact with  Immich Kiosk using a touchscreen.
 </Aside>
 
-[Anthias](https://anthias.screenly.io/) is a popular open-source digital signage solution. It is typically ran on a Raspberry Pi which is what I will be using for this guide. This guide will walk you through the process of setting up Immich Kiosk with Anthias.
+[Anthias](https://anthias.screenly.io/) is a popular open-source digital signage solution. It is typically run on a Raspberry Pi which is what I will be using for this guide. This guide will walk you through the process of setting up Immich Kiosk with Anthias.
 
 ## Prerequisites
 
@@ -23,7 +23,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
 <Steps>
 
-1. Install Raspberry Pi OS on your SD card using the [official Raspberry Pi Imager tool] (https://www.raspberrypi.com/software/). Follow the instructions provided by the tool to complete the installation process.
+1. Install Raspberry Pi OS on your SD card using the [official Raspberry Pi Imager tool](https://www.raspberrypi.com/software/). Follow the instructions provided by the tool to complete the installation process.
 
    For my installation I used these settings in the Raspberry Pi Imager tool:
    - Device: Raspberry Pi 3
@@ -34,11 +34,11 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
    Here you can add any Wifi networks that the Raspberry Pi should connect to automatically.
 
-   you can also enable SSH access.
+   You can also enable SSH access.
 
 3. OPTIONAL: Raspberry Pi 7 touchscreen.
 
-   As I am using the officail Raspberry Pi 7' touchscreen and the output was upside down, I needed to add this line to the `/boot/firmware/cmdline.txt` file:
+   As I am using the official Raspberry Pi 7" touchscreen and the output was upside down, I needed to add this line to the `/boot/firmware/cmdline.txt` file:
    ```
    video=DSI-1:800x480@60,rotate=180
    ```
@@ -73,7 +73,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 
    ![Anthias Dashboard](../../../assets/anthias.png)
 
-5. You can add the url of your Immich Kiosk instance add clicking on the "Add asset" button and adding the url do the input field.
+5. You can add the url of your Immich Kiosk instance by clicking on the "Add asset" button and adding the url to the input field.
 
     ![Anthias Add Assets](../../../assets/anthias-add-asset.png)
 

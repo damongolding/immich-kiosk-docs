@@ -23,17 +23,17 @@ services:
       LANG: "en_GB"
       TZ: "Europe/London"
     ports:
-       - 3000:3000
-     volumes:
-       - ./config:/config 
-       # 👆 we will add the maintenance file to this mounted directory
-     restart: always
-     healthcheck:
-       test: ["CMD", "/kiosk", "--healthcheck"]
-       interval: 30s
-       timeout: 5s
-       retries: 3
-       start_period: 10s
+      - 3000:3000
+    volumes:
+      - ./config:/config
+      # 👆 we will add the maintenance file to this mounted directory
+    restart: always
+    healthcheck:
+      test: ["CMD", "/kiosk", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
 `
 
 The `maintenance_file` allows you to add a message to the auto reconnect screen.
